@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-11-27T18:45:22.874Z",
+  "fechaPublicacion": "2026-11-30T20:30:16.375Z",
   "manuales": [
     {
       "id": "manual_1795804398358_ed99523a15bfa",
@@ -4025,6 +4025,18 @@
     }
   ],
   "bitacora": [
+    {
+      "id": "bitacora_1796070611681_38066bfb4a2b28",
+      "fecha": "2026-11-30",
+      "manual": "UEO-CAP-MI-134 -  Click to Pay Self-Service Module Manual",
+      "manualId": "manual_1788811794153_3df0df0d213ae8",
+      "tipo": "T",
+      "horaInicio": "08:00",
+      "horaFin": "17:30",
+      "horas": 9.5,
+      "paginas": 0,
+      "detalle": ""
+    },
     {
       "id": "bitacora_1795804523499_fa26a143d842d8",
       "fecha": "2026-11-26",
