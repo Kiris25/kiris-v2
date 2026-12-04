@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-03T21:25:30.812Z",
+  "fechaPublicacion": "2026-12-04T21:05:59.141Z",
   "manuales": [
     {
       "id": "manual_1796322689073_918b97c1c5e2c8",
@@ -12,13 +12,30 @@
       "prioridad": "Alta",
       "tipo": "R",
       "paginas": 0,
-      "diasEsfuerzo": 0,
+      "diasEsfuerzo": 1,
       "fechaInicio": "2026-12-03",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
+      "fechaFinalizacion": "2026-12-04",
+      "fechaPublicado": "2026-12-04",
       "horasEsfuerzo": 0,
       "color": "#FF6C0C",
       "colorCalendario": "#D62828"
+    },
+    {
+      "id": "manual_1796418291040_58d8313fb11818",
+      "codigo": "UEO-CAP-MI-040",
+      "titulo": "Superfranchise Parameters Manual",
+      "idioma": "Inglés",
+      "archivoElectronico": "Sí",
+      "ocRelacionado": "2922896",
+      "prioridad": "Alta",
+      "tipo": "T",
+      "paginas": 0,
+      "diasEsfuerzo": 0,
+      "fechaInicio": "",
+      "fechaFinalizacion": "",
+      "fechaPublicado": "",
+      "horasEsfuerzo": 0,
+      "color": "#FF6C0C"
     },
     {
       "id": "manual_1796220024377_d0fccb3179be38",
@@ -5219,11 +5236,11 @@
       "baAsignado": "",
       "consultas": "Nueva opc 55 en parámetros de superfranquicia",
       "respuestaConsulta": "",
-      "justificacionGestor": "NO",
-      "fechaPublicado": "",
-      "versionTraducir": "NO",
+      "justificacionGestor": "SÍ",
+      "fechaPublicado": "2026-12-04",
+      "versionTraducir": "SÍ",
       "justificacionIngles": "NO",
-      "listo": "PENDIENTE"
+      "listo": "SOLO ESPAÑOL / FALTA INGLÉS"
     },
     {
       "id": "tramite_1795634197781_24854b05e44958",
@@ -7615,9 +7632,9 @@
       "codigo": "PRD-MAM-MU-040",
       "manual": "Manual Parámetros de superfranquicia",
       "idioma": "Español",
-      "numero": "3",
+      "numero": "4",
       "ubicacionEService": "Siscard Emisor Manuales de usuario",
-      "fecha": "",
+      "fecha": "2026-12-04",
       "estado": "Disponible",
       "observaciones": ""
     },
