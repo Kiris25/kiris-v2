@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-10T20:39:15.321Z",
+  "fechaPublicacion": "2026-12-10T20:51:13.331Z",
   "manuales": [
     {
       "id": "manual_1796935108228_6fe824fb8d75",
@@ -8231,9 +8231,9 @@
       "codigo": "PRD-MAM-MU-089",
       "manual": "Manual Portal Web Comercios PayStudio",
       "idioma": "Español",
-      "numero": "2",
+      "numero": "3",
       "ubicacionEService": "PAYA",
-      "fecha": "",
+      "fecha": "2026-12-10",
       "estado": "Disponible",
       "observaciones": ""
     },
