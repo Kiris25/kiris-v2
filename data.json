@@ -1,7 +1,25 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-11T18:50:09.388Z",
+  "fechaPublicacion": "2026-12-15T19:18:12.918Z",
   "manuales": [
+    {
+      "id": "manual_1797362243433_5decf2cfa4bac",
+      "codigo": "PRD-MAM-MU-056",
+      "titulo": "Manual Parámetros de Sobregiro",
+      "idioma": "Español",
+      "archivoElectronico": "Sí",
+      "ocRelacionado": "",
+      "prioridad": "Alta",
+      "tipo": "A",
+      "paginas": 10,
+      "diasEsfuerzo": 0,
+      "fechaInicio": "2026-12-15",
+      "fechaFinalizacion": "",
+      "fechaPublicado": "",
+      "horasEsfuerzo": 0,
+      "color": "#FF6C0C",
+      "colorCalendario": "#4361EE"
+    },
     {
       "id": "manual_1797014931136_ac0796484b0a48",
       "codigo": "PRD-MAM-MU-138",
