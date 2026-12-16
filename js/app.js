@@ -265,6 +265,7 @@ function estadoInicial() {
     ],  
     comentarios: [],  
     ciclo: [],  
+    resumenHistorico: {},
     columnasOcultasManuales: [],  
     columnasOcultasTramites: [],  
     anchosManuales: {},  
@@ -286,6 +287,7 @@ function normalizarEstadoCargado(datos) {
     versiones: Array.isArray(origen.versiones) ? origen.versiones : (Array.isArray(origen.controlVersiones) ? origen.controlVersiones : []),
     ciclo: Array.isArray(origen.ciclo) ? origen.ciclo : (Array.isArray(origen.dashboardProduccion) ? origen.dashboardProduccion : []),
     comentarios: Array.isArray(origen.comentarios) ? origen.comentarios : [],
+    resumenHistorico: origen.resumenHistorico || {},
     ultimaCopia: configuracion.ultimaCopia || origen.ultimaCopia || origen.fechaPublicacion || "",
     columnasOcultasManuales: configuracion.columnasOcultasManuales || origen.columnasOcultasManuales || [],
     columnasOcultasTramites: configuracion.columnasOcultasTramites || origen.columnasOcultasTramites || [],
@@ -1184,6 +1186,7 @@ function renderDashboard() {
     (t, r) => t + Number(r.horas || 0),  
     0,  
   );  
+  const historico = estado.resumenHistorico?.manuales || {};
   const publicados = estado.manuales.filter(  
     (m) => calcularEstadoManual(m) === "Publicado",  
   ).length;  
@@ -1197,11 +1200,11 @@ function renderDashboard() {
     (m) => calcularEstadoManual(m) === "No iniciado",
   ).length;  
   $("kpiCards").innerHTML = [  
-    ["Total de manuales", estado.manuales.length],  
-    ["Publicados", publicados],  
-    ["En proceso", enProceso],  
-    ["No iniciados", noIniciados],
-    ["Prioridad alta", prioridadAlta],  
+    ["Total de manuales", estado.manuales.length + (historico.total || 0)],  
+    ["Publicados", publicados + (historico.publicados || 0)],  
+    ["En proceso", enProceso + (historico.enProceso || 0)],  
+    ["No iniciados", noIniciados + (historico.noIniciados || 0)],
+    ["Prioridad alta", prioridadAlta + (historico.prioridadAlta || 0)],  
     ["Horas registradas", totalHoras.toFixed(2)],  
   ]  
     .map(  
@@ -1253,7 +1256,7 @@ function renderDashboard() {
   $("analisisTipos").innerHTML = ["N", "T", "A", "R"]  
     .map(  
       (tipo) =>  
-        `<div class="fecha-destino-item"><strong>${tipo}</strong><span>${estado.manuales.filter((m) => m.tipo === tipo).length} manual(es)</span></div>`,  
+        `<div class="fecha-destino-item"><strong>${tipo}</strong><span>${estado.manuales.filter((m) => m.tipo === tipo).length + (historico.porTipo?.[tipo] || 0)} manual(es)</span></div>`,  
     )  
     .join("");  
   renderCiclo();  
@@ -1782,24 +1785,24 @@ function generarReporteCompletoExcel() {
       0,
     );
     const dashboard = [
-      { Indicador: "Total de manuales", Valor: (estado.manuales || []).length },
+      { Indicador: "Total de manuales", Valor: (estado.manuales || []).length + (estado.resumenHistorico?.manuales?.total || 0) },
       {
         Indicador: "Publicados",
         Valor: (estado.manuales || []).filter(
           (manual) => calcularEstadoManual(manual) === "Publicado",
-        ).length,
+        ).length + (estado.resumenHistorico?.manuales?.publicados || 0),
       },
       {
         Indicador: "En proceso",
         Valor: (estado.manuales || []).filter(
           (manual) => calcularEstadoManual(manual) === "En proceso",
-        ).length,
+        ).length + (estado.resumenHistorico?.manuales?.enProceso || 0),
       },
       {
         Indicador: "Prioridad alta",
         Valor: (estado.manuales || []).filter(
           (manual) => manual.prioridad === "Alta",
-        ).length,
+        ).length + (estado.resumenHistorico?.manuales?.prioridadAlta || 0),
       },
       { Indicador: "Horas registradas", Valor: Number(totalHoras.toFixed(2)) },
       ...["N", "T", "A", "R"].map((tipo) => ({
@@ -2061,7 +2064,8 @@ function exportarRespaldoCompleto() {
       bitacora: estado.bitacora || [],  
       dashboardProduccion: estado.ciclo || [],  
       tramites: estado.tramites || [],  
-      controlVersiones: estado.versiones || [],  
+      controlVersiones: estado.versiones || [],
+      resumenHistorico: estado.resumenHistorico || {},
       comentarios: estado.comentarios || [],  
       configuracion: {  
         ultimaCopia: estado.ultimaCopia || "",  
@@ -2089,7 +2093,7 @@ async function importarRespaldoCompleto(archivo) {
         ? respaldo.datos  
         : respaldo;  
     if (!origen || typeof origen !== "object") throw new Error("JSON inválido");  
-    if (!confirm("¿Reemplazar toda la información actual con este respaldo?"))  
+    if (!confirm("¿Reemplazar toda la información activa con este respaldo? Los históricos en GitHub NO se modifican; si es un respaldo anterior al archivado puede reaparecer información duplicada. Revíselo antes de publicar."))  
       return;  
     const config = origen.configuracion || {};  
     estado = {  
@@ -2099,7 +2103,8 @@ async function importarRespaldoCompleto(archivo) {
       ciclo: origen.dashboardProduccion || origen.ciclo || [],  
       tramites: origen.tramites || [],  
       versiones: origen.controlVersiones || origen.versiones || [],  
-      comentarios: origen.comentarios || [],  
+      comentarios: origen.comentarios || [],
+      resumenHistorico: origen.resumenHistorico || {},
       ultimaCopia: config.ultimaCopia || origen.ultimaCopia || "",  
       columnasOcultasManuales:  
         config.columnasOcultasManuales || origen.columnasOcultasManuales || [],  
@@ -2127,10 +2132,13 @@ function crearPaquetePublicado() {
     tramites: estado.tramites,
     versiones: estado.versiones,
     ciclo: estado.ciclo,
+    resumenHistorico: estado.resumenHistorico || {},
   };
 }
 
 async function guardarYPublicarCambios() {
+  if (kirisOperacionEnCurso) return mostrarToast("Espere a que termine la operación en GitHub.");
+  kirisActivarOperacion(true);
   const boton = $("btnGuardarNube");
   const textoOriginal = boton?.textContent || "💾 Guardar y publicar";
 
@@ -2150,9 +2158,12 @@ async function guardarYPublicarCambios() {
     await window.KirisStorage.publicar(paquete);
     localStorage.setItem(PUBLISHED_KEY, JSON.stringify(paquete));
     mostrarToast("Información guardada y publicada en el visor");
+  } catch (error) {
+    console.error(error);
+    alert(`No se publicaron los cambios: ${error.message}`);
   } finally {
+    kirisActivarOperacion(false);
     if (boton) {
-      boton.disabled = false;
       boton.textContent = textoOriginal;
     }
   }
