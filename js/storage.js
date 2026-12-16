@@ -128,7 +128,7 @@ window.KirisStorage = (() => {
     // Al publicar sí se revisan los IDs del histórico para impedir que una copia
     // antigua vuelva a introducir registros archivados en data.json.
     for (const tipo of Object.keys(archivos)) {
-      const historial = await leerRuta(contexto, archivos[tipo], true);
+      const historial = await leerRuta(contexto, archivos[tipo]);
       if (!Array.isArray(historial)) throw new Error(`Histórico ${tipo} inválido.`);
       const idsArchivados = new Set(historial.map(r => String(r.id)));
       if ((paquete[tipo] || []).some(r => idsArchivados.has(String(r.id)))) {
@@ -144,7 +144,7 @@ window.KirisStorage = (() => {
     const contexto = await contextoRama();
     await verificarActivo(contexto);
     const ruta = archivos[tipo];
-    const historial = await leerRuta(contexto, ruta, true);
+    const historial = await leerRuta(contexto, ruta);
     if (!Array.isArray(historial)) throw new Error(`${ruta} debe contener un arreglo JSON.`);
     const nuevoHistorial = modificar(historial);
     if (!Array.isArray(nuevoHistorial)) throw new Error("Historial resultante inválido.");
@@ -162,7 +162,7 @@ window.KirisStorage = (() => {
     } catch (error) {
       // Para archivos privados o Pages desactualizado, se permite lectura autenticada.
       const contexto = await contextoRama();
-      return leerRuta(contexto, archivos[tipo], true);
+      return leerRuta(contexto, archivos[tipo]);
     }
   }
   return { cargar, guardar, cargarPublicado, cargarArchivados, publicar, cambiarArchivo,
