@@ -83,34 +83,21 @@
          Edición directa, filtros y columnas ajustables.
         </div>
 </div>
-<div class="toolbar">
-<button class="btn btn-success editor-only" id="btnAgregarManual">
-         + Agregar manual
-        </button>
-<button class="btn btn-danger editor-only" id="btnEliminarManuales">
-         🗑️ Eliminar seleccionados
-        </button>
-<button class="btn btn-secondary editor-only" id="btnImportarManuales">
-         📥 Importar CSV
-        </button>
-<button class="btn btn-primary" id="btnExportarManuales">
-         📤 Exportar EXCEL
-        </button>
-<button class="btn btn-secondary editor-only" id="btnExportarRespaldo">
-         📦 Exportar respaldo
-        </button>
-<button class="btn btn-secondary editor-only" id="btnImportarRespaldo">
-         ♻️ Importar respaldo
-        </button>
-<button class="btn btn-light" id="btnColumnasManuales">
-         Columnas
-        </button>
-<button class="btn btn-light" id="btnLimpiarFiltrosManuales">
-         Limpiar filtros
-        </button>
-<button class="btn btn-light" id="btnPantallaCompleta">
-         ⛶
-        </button>
+<div class="toolbar kiris-toolbar">
+<button class="btn btn-success editor-only" id="btnAgregarManual">+ Agregar manual</button>
+<button class="btn btn-danger editor-only" id="btnEliminarManuales">🗑 Eliminar</button>
+<button class="btn btn-light" id="btnLimpiarFiltrosManuales">Limpiar filtros</button>
+<button class="btn btn-warning editor-only" id="btnArchivarManuales">📦 Archivar seleccionados</button>
+<button class="btn btn-light" id="btnVerArchivadosManuales">Ver archivados</button>
+<details class="kiris-opciones"><summary class="btn btn-light">Más opciones ▾</summary>
+<div class="kiris-opciones-panel">
+<button class="btn btn-secondary editor-only" id="btnImportarManuales">📥 Importar CSV</button>
+<button class="btn btn-primary" id="btnExportarManuales">📤 Exportar Excel</button>
+<button class="btn btn-secondary editor-only" id="btnExportarRespaldo">📦 Exportar respaldo</button>
+<button class="btn btn-secondary editor-only" id="btnImportarRespaldo">♻️ Importar respaldo</button>
+<button class="btn btn-light" id="btnColumnasManuales">Columnas</button>
+<button class="btn btn-light" id="btnPantallaCompleta">⛶ Pantalla completa</button>
+</div></details>
 <input accept=".csv" hidden="" id="inputExcelManuales" type="file"/>
 <input accept=".json,application/json" hidden="" id="inputRespaldoCompleto" type="file"/>
 </div>
@@ -282,25 +269,17 @@
          Trámites y Requerimientos
         </h2>
 </div>
-<div class="toolbar">
-<button class="btn btn-success editor-only" id="btnAgregarTramite">
-         + Agregar registro
-        </button>
-<button class="btn btn-danger editor-only" id="btnEliminarTramites">
-         🗑️ Eliminar seleccionados
-        </button>
-<button class="btn btn-secondary editor-only" id="btnImportarTramites">
-         📥 Importar CSV
-        </button>
-<button class="btn btn-success" id="btnExportarTramites">
-         📤 Exportar EXCEL
-        </button>
-<button class="btn btn-light" id="btnColumnasTramites">
-         Columnas
-        </button>
-<button class="btn btn-light" id="btnLimpiarFiltrosTramites">
-         Limpiar filtros
-        </button>
+<div class="toolbar kiris-toolbar">
+<button class="btn btn-success editor-only" id="btnAgregarTramite">+ Agregar registro</button>
+<button class="btn btn-danger editor-only" id="btnEliminarTramites">🗑 Eliminar</button>
+<button class="btn btn-light" id="btnLimpiarFiltrosTramites">Limpiar filtros</button>
+<button class="btn btn-warning editor-only" id="btnArchivarTramites">📦 Archivar seleccionados</button>
+<button class="btn btn-light" id="btnVerArchivadosTramites">Ver archivados</button>
+<details class="kiris-opciones"><summary class="btn btn-light">Más opciones ▾</summary><div class="kiris-opciones-panel">
+<button class="btn btn-secondary editor-only" id="btnImportarTramites">📥 Importar CSV</button>
+<button class="btn btn-success" id="btnExportarTramites">📤 Exportar Excel</button>
+<button class="btn btn-light" id="btnColumnasTramites">Columnas</button>
+</div></details>
 <input accept=".csv" hidden="" id="inputExcelTramites" type="file"/>
 </div>
 </div>
@@ -869,6 +848,18 @@
 </div>
 <div class="delete-popup" hidden="" id="deletePopup">
 </div>
+<section class="kiris-archivo-overlay" id="kirisArchivoModal" hidden role="dialog" aria-modal="true" aria-labelledby="kirisArchivoTitulo">
+<div class="kiris-archivo-dialogo">
+<div class="kiris-archivo-cabecera"><h2 id="kirisArchivoTitulo">Registros archivados</h2>
+<button class="btn btn-light" type="button" id="btnCerrarArchivados">✕ Cerrar</button></div>
+<div class="kiris-archivo-herramientas"><label for="kirisArchivoBuscar">Buscar en todas las columnas:</label>
+<input type="search" id="kirisArchivoBuscar" placeholder="Código, nombre, fecha, estado...">
+<button class="btn btn-primary" type="button" id="btnExportarArchivados">📥 Exportar filtrados a Excel</button>
+<button class="btn btn-warning editor-only" type="button" id="btnRestaurarArchivados">↩ Restaurar seleccionados</button></div>
+<p id="kirisArchivoCantidad" aria-live="polite"></p>
+<div class="kiris-archivo-tabla"><table><thead id="kirisArchivoCabecera"></thead><tbody id="kirisArchivoFilas"></tbody></table></div>
+<p class="small-note">El histórico se descarga únicamente al abrir esta ventana y se libera al cerrarla. Las acciones de restauración se publican inmediatamente en GitHub.</p>
+</div></section>
 <div class="toast" hidden="" id="toast">
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
@@ -917,6 +908,7 @@
 </script>
 <script src="js/app.js">
 </script>
+<script src="js/archivado.js"></script>
 <script>
    // Autocompletado de Código y Título en Avance de Manuales.
    // Las entradas siguen siendo editables para permitir manuales nuevos.
