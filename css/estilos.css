@@ -1383,3 +1383,6 @@ select.estado-listo { min-width: 210px; }
 .kiris-archivo-tabla th { position:sticky; top:0; background:#fff0e6; z-index:1; }
 .kiris-archivo-tabla tbody tr:hover { background:#f5f6f8; }
 @media(max-width:640px) {.kiris-opciones-panel { right:auto; left:0; } .kiris-archivo-dialogo{padding:10px} }
+
+/* El atributo hidden debe prevalecer sobre display:flex del modal de archivados. */
+.kiris-archivo-overlay[hidden] { display: none !important; }
