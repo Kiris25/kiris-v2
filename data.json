@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-16T20:22:33.283Z",
+  "fechaPublicacion": "2026-12-16T20:54:47.544Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -2609,14 +2609,14 @@
       "ocRelacionado": "",
       "prioridad": "Baja",
       "tipo": "T",
-      "paginas": "9",
-      "diasEsfuerzo": "1.2857142857142858",
-      "fechaInicio": "",
+      "paginas": 9,
+      "diasEsfuerzo": 0,
+      "fechaInicio": "2026-12-16",
       "fechaFinalizacion": "",
-      "fechaPublicadoGestor": "",
-      "horasEsfuerzo": "",
-      "color": "",
-      "estado": "No iniciado"
+      "fechaPublicado": "",
+      "horasEsfuerzo": 0,
+      "color": "#FF6C0C",
+      "colorCalendario": "#2A9D8F"
     },
     {
       "id": "manual_1783711643214_b2080674f6cea",
