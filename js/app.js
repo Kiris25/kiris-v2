@@ -3485,3 +3485,205 @@ function abrirMenuRegistroBitacora(evento, registroId) {
 
 document.addEventListener("click", cerrarMenuRegistroBitacora);
 document.addEventListener("scroll", cerrarMenuRegistroBitacora, true);
+
+
+/* ===== ARCHIVADO CORREGIDO (integrado, sin dependencia de archivado.js) ===== */
+"use strict";
+/* Archivado integrado en app.js. Los históricos solo se consultan al abrir Ver archivados. */
+const KIRIS_ARCHIVADO_TIPOS = {
+  manuales: { singular: "manual", etiqueta: "Manuales", columnas: COLUMNAS_MANUALES },
+  tramites: { singular: "tramite", etiqueta: "Trámites y requerimientos", columnas: COLUMNAS_TRAMITES },
+};
+let kirisArchivadosEnVista = null;
+let kirisOperacionEnCurso = false;
+let kirisConsultaActual = 0;
+
+function kirisResumenRegistro(tipo, registro) {
+  if (tipo !== "manuales") return { total: 1 };
+  const estadoManual = calcularEstadoManual(registro);
+  return { total: 1, publicados: Number(estadoManual === "Publicado"),
+    enProceso: Number(estadoManual === "En proceso"), noIniciados: Number(estadoManual === "No iniciado"),
+    prioridadAlta: Number(registro.prioridad === "Alta"),
+    porTipo: { [registro.tipo || ""]: 1 } };
+}
+function kirisCambiarResumen(resumen, tipo, registros, signo) {
+  const resultado = structuredClone(resumen || {});
+  const r = resultado[tipo] ||= { total: 0 };
+  for (const registro of registros) {
+    const delta = kirisResumenRegistro(tipo, registro);
+    for (const [clave, valor] of Object.entries(delta)) {
+      if (clave === "porTipo") {
+        r.porTipo ||= {};
+        for (const [t, numero] of Object.entries(valor)) r.porTipo[t] = Math.max(0, (r.porTipo[t] || 0) + signo * numero);
+      } else r[clave] = Math.max(0, (r[clave] || 0) + signo * valor);
+    }
+  }
+  return resultado;
+}
+function kirisValidarParaArchivo(tipo, registros) {
+  const incompletos = registros.filter(r => tipo === "manuales"
+    ? !r.fechaPublicado
+    : !["AMBOS IDIOMAS", "SOLO ESPAÑOL / NO APLICA INGLÉS"].includes(normalizarEstadoListo(r.listo).toUpperCase()));
+  if (incompletos.length) throw new Error(`No es posible archivar ${incompletos.length} registro(s) sin finalizar. Manual: requiere fecha de publicación. Trámite: requiere ambos idiomas o español sin inglés aplicable.`);
+}
+function kirisActualizarInterfaz() {
+  guardarEstado(""); renderTodo();
+}
+function kirisActivarOperacion(ocupado) {
+  kirisOperacionEnCurso = ocupado;
+  ["btnArchivarManuales", "btnArchivarTramites", "btnRestaurarArchivados", "btnGuardarNube"].forEach(id => {
+    const boton = $(id); if (boton) boton.disabled = ocupado;
+  });
+}
+async function kirisArchivarSeleccionados(tipo) {
+  if (kirisOperacionEnCurso) return alert("Hay una operación en curso; espere a que termine.");
+  if (!editorActivo) return alert("Debe activar el modo editor para archivar registros.");
+  try {
+    const cfg = KIRIS_ARCHIVADO_TIPOS[tipo];
+    if (!cfg) throw new Error("Tipo de registro desconocido.");
+    const ids = [...document.querySelectorAll(`.seleccion-${cfg.singular}:checked`)].map(x => String(x.dataset.id));
+    const seleccionados = estado[tipo].filter(r => ids.includes(String(r.id)));
+    if (!seleccionados.length || seleccionados.length !== new Set(ids).size) throw new Error("Seleccione uno o más registros válidos.");
+    kirisValidarParaArchivo(tipo, seleccionados);
+    if (!confirm(`¿Archivar ${seleccionados.length} ${cfg.etiqueta.toLowerCase()}? Se publicarán a la vez el histórico y los datos activos en GitHub.`)) return;
+    kirisActivarOperacion(true);
+    const siguientes = estado[tipo].filter(r => !ids.includes(String(r.id)));
+    const resumen = kirisCambiarResumen(estado.resumenHistorico, tipo, seleccionados, 1);
+    const paquete = { ...crearPaquetePublicado(), [tipo]: siguientes, resumenHistorico: resumen };
+    await KirisStorage.cambiarArchivo(tipo, paquete, historial => {
+      const ocupados = new Set(historial.map(r => String(r.id)));
+      if (seleccionados.some(r => ocupados.has(String(r.id)))) throw new Error("Ya existe un ID seleccionado en el histórico. No se realizó ningún cambio.");
+      const fechaArchivado = new Date().toISOString();
+      return [...historial, ...seleccionados.map(r => ({ ...r, fechaArchivado }))];
+    });
+    estado[tipo] = siguientes;
+    estado.resumenHistorico = resumen;
+    localStorage.setItem(PUBLISHED_KEY, JSON.stringify(paquete));
+    kirisActualizarInterfaz();
+    mostrarToast(`${seleccionados.length} registro(s) archivado(s) y publicados`);
+  } catch (error) { console.error(error); alert(`No se archivó ningún registro: ${error.message}`); }
+  finally { kirisActivarOperacion(false); }
+}
+function kirisCerrarArchivados() {
+  kirisConsultaActual++;
+  kirisArchivadosEnVista = null;
+  const modal = $("kirisArchivoModal"); if (modal) modal.hidden = true;
+  const tbody = $("kirisArchivoFilas"); if (tbody) tbody.replaceChildren();
+  const filtro = $("kirisArchivoBuscar"); if (filtro) filtro.value = "";
+  const conteo = $("kirisArchivoCantidad"); if (conteo) conteo.textContent = "Consulta cerrada; histórico liberado de memoria.";
+}
+function kirisFiltrarArchivados() {
+  const vista = kirisArchivadosEnVista;
+  if (!vista) return [];
+  const q = normalizar($("kirisArchivoBuscar").value);
+  return !q ? vista.registros : vista.registros.filter(r =>
+    Object.values(r).some(v => normalizar(typeof v === "object" ? JSON.stringify(v) : String(v ?? "")).includes(q)));
+}
+function kirisMostrarArchivados() {
+  const vista = kirisArchivadosEnVista; if (!vista) return;
+  const columnas = vista.tipo === "manuales"
+    ? ["codigo", "titulo", "idioma", "tipo", "fechaPublicado", "fechaArchivado"]
+    : ["requerimiento", "detalle", "listo", "fechaPublicado", "fechaArchivado"];
+  const titulos = { codigo: "Código", titulo: "Título", idioma: "Idioma", tipo: "Tipo", fechaPublicado: "Publicado", fechaArchivado: "Archivado", requerimiento: "Requerimiento", detalle: "Detalle", listo: "Estado" };
+  $("kirisArchivoCabecera").innerHTML = `<tr><th><input id="kirisArchivoSeleccionarTodos" type="checkbox" aria-label="Seleccionar los registros filtrados"></th>${columnas.map(k => `<th>${escaparHTML(titulos[k])}</th>`).join("")}</tr>`;
+  const filtrados = kirisFiltrarArchivados();
+  $("kirisArchivoFilas").innerHTML = filtrados.length ? filtrados.map(r =>
+    `<tr><td><input class="kirisArchivoSeleccion" type="checkbox" data-id="${escaparHTML(r.id)}"></td>${columnas.map(k => `<td>${escaparHTML(r[k] ?? "")}</td>`).join("")}</tr>`).join("")
+    : `<tr><td colspan="${columnas.length + 1}">No hay registros con ese filtro.</td></tr>`;
+  $("kirisArchivoCantidad").textContent = `${filtrados.length} de ${vista.registros.length} registros archivados`;
+}
+async function kirisVerArchivados(tipo) {
+  if (kirisOperacionEnCurso) return alert("Hay una operación en curso; espere a que termine.");
+  if (!(tipo in KIRIS_ARCHIVADO_TIPOS)) return alert("Tipo de histórico no válido.");
+  kirisCerrarArchivados();
+  const consulta = kirisConsultaActual;
+  const abrir = $("kirisArchivoModal");
+  $("kirisArchivoTitulo").textContent = `Histórico: ${KIRIS_ARCHIVADO_TIPOS[tipo].etiqueta}`;
+  $("kirisArchivoCantidad").textContent = "Cargando histórico desde GitHub...";
+  abrir.hidden = false;
+  try {
+    const registros = await KirisStorage.cargarArchivados(tipo);
+    if (abrir.hidden || consulta !== kirisConsultaActual) return;
+    kirisArchivadosEnVista = { tipo, registros };
+    kirisMostrarArchivados();
+  } catch (error) {
+    console.error(error); $("kirisArchivoCantidad").textContent = `Error: ${error.message}`;
+  }
+}
+function kirisExportarArchivados() {
+  const vista = kirisArchivadosEnVista;
+  if (!vista) return mostrarToast("Primero consulte el histórico.");
+  const filas = kirisFiltrarArchivados();
+  if (!filas.length) return mostrarToast("No hay datos para exportar.");
+  const columnas = KIRIS_ARCHIVADO_TIPOS[vista.tipo].columnas.filter(c => !c.especial && !c.calculado);
+  const hojas = filas.map(r => Object.fromEntries([...columnas.map(c => [c.label, r[c.key] ?? ""]), ["Fecha de archivado", r.fechaArchivado || ""]]));
+  if (typeof XLSX === "undefined") return mostrarToast("Excel no está disponible.");
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, XLSX.utils.json_to_sheet(hojas), "Archivados");
+  XLSX.writeFile(libro, `${vista.tipo}_archivados_${fechaISOHoy()}.xlsx`);
+}
+async function kirisRestaurarArchivados() {
+  const vista = kirisArchivadosEnVista;
+  if (!vista) return alert("Abra primero Ver archivados.");
+  if (kirisOperacionEnCurso) return alert("Hay una operación en curso; espere a que termine.");
+  if (!editorActivo) return alert("Debe activar el modo editor para restaurar registros.");
+  const ids = [...$("kirisArchivoFilas").querySelectorAll(".kirisArchivoSeleccion:checked")].map(c => c.dataset.id);
+  if (!ids.length) return mostrarToast("Seleccione al menos un archivado.");
+  const elegidos = vista.registros.filter(r => ids.includes(String(r.id)));
+  if (!confirm(`¿Restaurar ${elegidos.length} registro(s) a ${vista.tipo}? Se actualizarán ambos JSON en un solo commit.`)) return;
+  kirisActivarOperacion(true);
+  try {
+    const existentes = new Set(estado[vista.tipo].map(r => String(r.id)));
+    if (elegidos.length !== ids.length || elegidos.some(r => existentes.has(String(r.id)))) throw new Error("ID faltante o ya activo. No se restauró nada.");
+    const restaurados = elegidos.map(({ fechaArchivado, ...r }) => r);
+    const siguientes = [...estado[vista.tipo], ...restaurados];
+    const resumen = kirisCambiarResumen(estado.resumenHistorico, vista.tipo, restaurados, -1);
+    const paquete = { ...crearPaquetePublicado(), [vista.tipo]: siguientes, resumenHistorico: resumen };
+    await KirisStorage.cambiarArchivo(vista.tipo, paquete, historial => {
+      const mapa = new Map(historial.map(r => [String(r.id), r]));
+      if (elegidos.some(r => !mapa.has(String(r.id)) || JSON.stringify(mapa.get(String(r.id))) !== JSON.stringify(r)))
+        throw new Error("El histórico cambió desde la consulta. Ciérrelo y vuelva a abrirlo.");
+      return historial.filter(r => !ids.includes(String(r.id)));
+    });
+    estado[vista.tipo] = siguientes;
+    estado.resumenHistorico = resumen;
+    localStorage.setItem(PUBLISHED_KEY, JSON.stringify(paquete));
+    kirisActualizarInterfaz();
+    kirisCerrarArchivados();
+    mostrarToast(`${restaurados.length} registro(s) restaurado(s) y publicados`);
+  } catch (error) { console.error(error); alert(`No se restauró ningún registro: ${error.message}`); }
+  finally { kirisActivarOperacion(false); }
+}
+// Delegación robusta: responde incluso si KIRIS vuelve a dibujar la barra de botones.
+// Se instala al ejecutar este archivo (sin esperar otro DOMContentLoaded).
+document.addEventListener("click", (evento) => {
+  const boton = evento.target?.closest?.("button");
+  if (!boton) return;
+  const acciones = {
+    btnArchivarManuales: () => kirisArchivarSeleccionados("manuales"),
+    btnArchivarTramites: () => kirisArchivarSeleccionados("tramites"),
+    btnVerArchivadosManuales: () => kirisVerArchivados("manuales"),
+    btnVerArchivadosTramites: () => kirisVerArchivados("tramites"),
+    btnCerrarArchivados: kirisCerrarArchivados,
+    btnExportarArchivados: kirisExportarArchivados,
+    btnRestaurarArchivados: kirisRestaurarArchivados,
+  };
+  if (Object.prototype.hasOwnProperty.call(acciones, boton.id)) {
+    evento.preventDefault();
+    acciones[boton.id]();
+  }
+});
+document.addEventListener("click", e => {
+  if (e.target?.id === "kirisArchivoModal") kirisCerrarArchivados();
+});
+document.addEventListener("input", e => {
+  if (e.target?.id === "kirisArchivoBuscar") kirisMostrarArchivados();
+});
+document.addEventListener("change", e => {
+  if (e.target?.id === "kirisArchivoSeleccionarTodos") {
+    $("kirisArchivoFilas")?.querySelectorAll(".kirisArchivoSeleccion").forEach(c => c.checked = e.target.checked);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("kirisArchivoModal") && !$("kirisArchivoModal").hidden) kirisCerrarArchivados();
+});
