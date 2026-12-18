@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-18T19:30:19.837Z",
+  "fechaPublicacion": "2026-12-18T19:59:54.938Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -3296,8 +3296,8 @@
       "manualId": "manual_1793363008162_0f391e39e4bb",
       "tipo": "A",
       "horaInicio": "13:30",
-      "horaFin": "15:30",
-      "horas": 2,
+      "horaFin": "14:00",
+      "horas": 0.5,
       "paginas": 0,
       "detalle": ""
     },
