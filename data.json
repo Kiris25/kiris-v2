@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-17T18:01:07.825Z",
+  "fechaPublicacion": "2026-12-18T16:10:54.900Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -1064,24 +1064,6 @@
       "colorCalendario": "#4D908E"
     },
     {
-      "id": "manual_1793900418958_d482ee74c94e7",
-      "codigo": "UEO-CAP-MU-101",
-      "titulo": "siscard+ Manual Módulo de Premiación",
-      "idioma": "Español",
-      "archivoElectronico": "Sí",
-      "ocRelacionado": "2565805",
-      "prioridad": "Alta",
-      "tipo": "A",
-      "paginas": 0,
-      "diasEsfuerzo": 0,
-      "fechaInicio": "2026-11-17",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
-      "horasEsfuerzo": 0,
-      "color": "#FF6C0C",
-      "colorCalendario": "#F4A261"
-    },
-    {
       "id": "manual_1791310479041_b4f705489e9b2",
       "codigo": "OSE-CAP-MU-137",
       "titulo": "sicard+ Manual Proceso Masivo Cambio Tipos de Cliente",
@@ -1097,24 +1079,6 @@
       "fechaPublicado": "",
       "horasEsfuerzo": 0,
       "color": "#FF6C0C"
-    },
-    {
-      "id": "manual_1791398088877_51769e7dcbc92",
-      "codigo": "UEO-CAP-MU-101",
-      "titulo": "siscard+ Manual Módulo de Premiación",
-      "idioma": "Español",
-      "archivoElectronico": "Sí",
-      "ocRelacionado": "2470765",
-      "prioridad": "Alta",
-      "tipo": "A",
-      "paginas": 0,
-      "diasEsfuerzo": 71,
-      "fechaInicio": "2026-10-07",
-      "fechaFinalizacion": "2026-12-17",
-      "fechaPublicado": "2026-12-17",
-      "horasEsfuerzo": 5.5,
-      "color": "#FF6C0C",
-      "colorCalendario": "#E63946"
     },
     {
       "id": "manual_1793053674979_911b65a0a62b48",
@@ -1479,23 +1443,6 @@
       "estado": "No iniciado"
     },
     {
-      "id": "manual_1793900457456_1f2bc1a320a658",
-      "codigo": "UEO-CAP-MI-101",
-      "titulo": "siscard+ Loyalty Module Manual",
-      "idioma": "Inglés",
-      "archivoElectronico": "Sí",
-      "ocRelacionado": "2565805",
-      "prioridad": "Alta",
-      "tipo": "A",
-      "paginas": 0,
-      "diasEsfuerzo": 0,
-      "fechaInicio": "",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
-      "horasEsfuerzo": 0,
-      "color": "#FF6C0C"
-    },
-    {
       "id": "manual_1791310562580_b49ca148b827a8",
       "codigo": "OSE-CAP-MI-137 siscard+ Client Type Massive Change Process Manual",
       "titulo": "TIPOS DE CLIENTE",
@@ -1528,24 +1475,6 @@
       "fechaPublicado": "",
       "horasEsfuerzo": 0,
       "color": "#FF6C0C"
-    },
-    {
-      "id": "manual_1791398129811_663e5aba39e788",
-      "codigo": "UEO-CAP-MI-101",
-      "titulo": "siscard+ Loyalty Module Manual",
-      "idioma": "Español",
-      "archivoElectronico": "Sí",
-      "ocRelacionado": "2470765",
-      "prioridad": "Alta",
-      "tipo": "A",
-      "paginas": 0,
-      "diasEsfuerzo": 0,
-      "fechaInicio": "2026-12-17",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
-      "horasEsfuerzo": 0,
-      "color": "#FF6C0C",
-      "colorCalendario": "#4361EE"
     },
     {
       "id": "manual_1791310150141_e548734e322f7",
@@ -2025,23 +1954,6 @@
       "horasEsfuerzo": "",
       "color": "",
       "estado": "No iniciado"
-    },
-    {
-      "id": "manual_1794942214079_d367d789a7e368",
-      "codigo": "UEO-CAP-MI-101",
-      "titulo": "siscard+ Loyalty Module Manual",
-      "idioma": "Inglés",
-      "archivoElectronico": "No",
-      "ocRelacionado": "2330900",
-      "prioridad": "Baja",
-      "tipo": "T",
-      "paginas": 138,
-      "diasEsfuerzo": 0,
-      "fechaInicio": "",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
-      "horasEsfuerzo": 0,
-      "color": "#FF6C0C"
     },
     {
       "id": "manual_1794942195061_e7cb5e2179659",
@@ -19927,16 +19839,16 @@
   ],
   "resumenHistorico": {
     "manuales": {
-      "total": 84,
-      "publicados": 84,
+      "total": 89,
+      "publicados": 89,
       "enProceso": 0,
       "noIniciados": 0,
-      "prioridadAlta": 80,
+      "prioridadAlta": 84,
       "porTipo": {
-        "A": 12,
+        "A": 16,
         "R": 51,
         "N": 5,
-        "T": 16
+        "T": 17
       }
     }
   }
