@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-18T16:14:33.876Z",
+  "fechaPublicacion": "2026-12-18T16:15:45.781Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "manual_1797610432146_70e8524da6188",
-      "codigo": "PRD-MAM-MU-137",
+      "codigo": "PRD-MAM-MI-137",
       "titulo": "siscard+ Client Type Massive Change Process Manual",
       "idioma": "Inglés",
       "archivoElectronico": "No",
@@ -3289,6 +3289,18 @@
     }
   ],
   "bitacora": [
+    {
+      "id": "bitacora_1797610518769_b7f33ffeb22be",
+      "fecha": "2026-12-18",
+      "manual": "PRD-MAM-MU-137 - sicard+ Manual Proceso Masivo Cambio Tipos de Cliente",
+      "manualId": "manual_1791310479041_b4f705489e9b2",
+      "tipo": "R",
+      "horaInicio": "10:00",
+      "horaFin": "15:30",
+      "horas": 5.5,
+      "paginas": 0,
+      "detalle": ""
+    },
     {
       "id": "bitacora_1797530184046_8cf0bee115201",
       "fecha": "2026-12-17",
