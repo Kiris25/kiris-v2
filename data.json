@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-18T16:15:45.781Z",
+  "fechaPublicacion": "2026-12-18T16:21:55.748Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -5618,7 +5618,7 @@
       "temaGeneral": "TIPOS DE CLIENTE",
       "baAsignado": "",
       "consultas": "Nuevo programa de cambios masivo de tipos de cliente. FALTA VERSION SISCARD+",
-      "respuestaConsulta": "11/17/2026 todavía no está en versión siscard+ Pregunté a yeirel",
+      "respuestaConsulta": "11/17/2026 todavía no está en versión siscard+ Pregunté a yeirel \n18/12/2026 volví a revisar siscard+, el programa sigue sin estar configurado. ",
       "justificacionGestor": "NO",
       "fechaPublicado": "",
       "versionTraducir": "NO",
