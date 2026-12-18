@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-18T16:21:55.748Z",
+  "fechaPublicacion": "2026-12-18T16:37:45.191Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -5672,7 +5672,7 @@
       "temaGeneral": "CLICK TO PAY",
       "baAsignado": "",
       "consultas": "Se debe agregar además las actualizaciones de Click to Pay en la opcion 20 Tarjetas del TRT28SN3 Trabajar con una cuenta.",
-      "respuestaConsulta": "",
+      "respuestaConsulta": "18/12/2026 todavía no está en siscard+",
       "justificacionGestor": "NO",
       "fechaPublicado": "",
       "versionTraducir": "NO",
