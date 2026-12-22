@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-22T18:17:43.216Z",
+  "fechaPublicacion": "2026-12-22T19:02:58.767Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -1233,6 +1233,24 @@
       "horasEsfuerzo": 0,
       "color": "#FF6C0C",
       "colorCalendario": "#E63946"
+    },
+    {
+      "id": "manual_1797964304980_ae6aa14ce9fca",
+      "codigo": "UEO-CAP-MI-065",
+      "titulo": "Manual for the Procedure to Create Web Acquiring Merchants",
+      "idioma": "Inglés",
+      "archivoElectronico": "Sí",
+      "ocRelacionado": "2102032",
+      "prioridad": "Alta",
+      "tipo": "R",
+      "paginas": 44,
+      "diasEsfuerzo": 0,
+      "fechaInicio": "2026-12-22",
+      "fechaFinalizacion": "",
+      "fechaPublicado": "",
+      "horasEsfuerzo": 0,
+      "color": "#FF6C0C",
+      "colorCalendario": "#4361EE"
     },
     {
       "id": "manual_1793362648438_9f4e94ccfc65a",
@@ -5398,7 +5416,7 @@
       "detalle": "Se requiere exista mayor proactividad a la hora de dar de alta un comercio, por ejemplo, simplificar ciertos campos en el alta de una sucursal:  Seguimiento del CO 2782083",
       "fechaIngreso": "2026-09-02",
       "fechaInicio": "2026-09-23",
-      "manualActualizar": "Manual Procedimiento Creación de Comercios (Adquirencia Web)",
+      "manualActualizar": "MU-065 Manual Procedimiento Creación de Comercios (Adquirencia Web)",
       "temaGeneral": "Adquirencia Web",
       "baAsignado": "",
       "consultas": "Hay cambios en las opciones para abrir sucursales y otras cosas.",
@@ -5453,7 +5471,7 @@
       "tipoGestion": "R",
       "fechaIngreso": "2026-09-09",
       "fechaInicio": "2026-09-23",
-      "manualActualizar": "Manual Procedimiento Creación de Comercios (Adquirencia Web)",
+      "manualActualizar": "PRD-MAM-MU-046 -Manual de Adquirencia Web",
       "temaGeneral": "Adquirencia Web",
       "baAsignado": "",
       "consultas": "Revisar los cambios.",
@@ -5687,7 +5705,7 @@
       "tipoGestion": "R",
       "fechaIngreso": "2026-10-14",
       "fechaInicio": "2026-10-28",
-      "manualActualizar": "Manual Procedimiento Creación de Comercios (Adquirencia Web)",
+      "manualActualizar": "MU-065 Manual Procedimiento Creación de Comercios (Adquirencia Web)",
       "temaGeneral": "Adquirencia Web",
       "baAsignado": "",
       "consultas": "En la sección de Terminales debe haber nuevos campos relacionados al DCC.",
