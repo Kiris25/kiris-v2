@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-22T17:57:33.416Z",
+  "fechaPublicacion": "2026-12-22T18:17:43.216Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -985,11 +985,10 @@
       "paginas": 0,
       "diasEsfuerzo": 0,
       "fechaInicio": "2026-10-26",
-      "fechaFinalizacion": "",
-      "fechaPublicado": "",
-      "horasEsfuerzo": 0,
-      "color": "#FF6C0C",
-      "colorCalendario": "#F4A261"
+      "fechaFinalizacion": "2026-10-26",
+      "fechaPublicado": "2026-10-26",
+      "horasEsfuerzo": 8.5,
+      "color": "#FF6C0C"
     },
     {
       "id": "manual_1794571879495_33da8587ed4ef8",
@@ -1176,11 +1175,12 @@
       "tipo": "R",
       "paginas": 0,
       "diasEsfuerzo": 0,
-      "fechaInicio": "",
+      "fechaInicio": "2026-12-22",
       "fechaFinalizacion": "",
       "fechaPublicado": "",
       "horasEsfuerzo": 0,
-      "color": "#FF6C0C"
+      "color": "#FF6C0C",
+      "colorCalendario": "#3A86FF"
     },
     {
       "id": "manual_1794938480048_26609d0b8bc4d",
@@ -1227,11 +1227,12 @@
       "tipo": "R",
       "paginas": 44,
       "diasEsfuerzo": 0,
-      "fechaInicio": "",
+      "fechaInicio": "2026-12-22",
       "fechaFinalizacion": "",
       "fechaPublicado": "",
       "horasEsfuerzo": 0,
-      "color": "#FF6C0C"
+      "color": "#FF6C0C",
+      "colorCalendario": "#E63946"
     },
     {
       "id": "manual_1793362648438_9f4e94ccfc65a",
@@ -5740,7 +5741,7 @@
       "tipoGestion": "R",
       "fechaIngreso": "2026-10-20",
       "fechaInicio": "2026-10-28",
-      "manualActualizar": "Manual Adquirencia Web Procedimiento Creación de Comercio",
+      "manualActualizar": "MU-065 Manual Adquirencia Web Procedimiento Creación de Comercio",
       "temaGeneral": "Adquirencia Web",
       "baAsignado": "",
       "consultas": "Nuevo campo en la sección de terminales para cumplir con el mandato AN6022",
@@ -5884,7 +5885,7 @@
       "tipoGestion": "R",
       "fechaIngreso": "2026-11-10",
       "fechaInicio": "2026-11-19",
-      "manualActualizar": "Manual Procedimiento Creación de Comercios (Adquirencia Web)",
+      "manualActualizar": "MU-065 Manual Procedimiento Creación de Comercios (Adquirencia Web)",
       "temaGeneral": "Adquirencia Web",
       "baAsignado": "",
       "consultas": "Botón de duplicar",
