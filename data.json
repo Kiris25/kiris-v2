@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fechaPublicacion": "2026-12-18T19:59:54.938Z",
+  "fechaPublicacion": "2026-12-22T16:36:16.838Z",
   "manuales": [
     {
       "id": "manual_1797452007930_24531e43c4e958",
@@ -3290,6 +3290,18 @@
   ],
   "bitacora": [
     {
+      "id": "bitacora_1797957370174_6e18abf4859d08",
+      "fecha": "2026-12-22",
+      "manual": "PRD-MAM-MI-102 - Siscard+ Renewals Module Manual",
+      "manualId": "manual_1797452007930_24531e43c4e958",
+      "tipo": "A",
+      "horaInicio": "10:00",
+      "horaFin": "11:00",
+      "horas": 1,
+      "paginas": 0,
+      "detalle": "Actualización anual de formato"
+    },
+    {
       "id": "bitacora_1797622143213_b035edee87ebe",
       "fecha": "2026-12-18",
       "manual": "PRD-MAM-MI-100 - siscard+ Card Tracking Module",
@@ -5792,7 +5804,7 @@
       "temaGeneral": "Variación de tasa",
       "baAsignado": "",
       "consultas": "Parece ser un nuevo módulo de siscard disponible para Panamá solamente.",
-      "respuestaConsulta": "11/17/2026 No se ve en siscard+ le pregunté a Yeirel",
+      "respuestaConsulta": "11/17/2026 No se ve en siscard+ le pregunté a Yeirel \n12/22/2026 sigue sin estar en ver siscard+",
       "justificacionGestor": "SÍ",
       "fechaPublicado": "",
       "versionTraducir": "NO APLICA",
